@@ -37,6 +37,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'rest_framework',
     'usermanager',
 ]
 
@@ -125,4 +126,14 @@ MAILERS = {
     'default': {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
+}
+
+APP_USER_SETTINGS = {
+    # set to true to allow users to sign up with and use a username
+    # if false, email address will serve as their primary identifier
+    'use_username': False,
+    # if false, password strength validation will be bypassed
+    'strict_password_enforcement': False,
+    # password min length
+    'password_min_length': 8,
 }
