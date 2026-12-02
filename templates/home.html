@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title_tag %}Home{% endblock %}
+{% block extra_header %}
+<script src="{% static 'js/utils.js' %}"></script>
+{% endblock %}
+{% block page_content %}
+{% if user.is_authenticated %}
+<p>Welcome, {{ user.first_name }}!</p>
+{% else %}
+<p>Please <a href="{% url 'user:register' %}" class="btn btn-outline-primary btn-lg">register</a> or <a
+        href="{% url 'user:login' %}" class="btn btn-outline-primary btn-lg">log
+        in</a> to view this
+    content.</p>
+{% endif %}
+{% endblock %}

@@ -1,4 +1,3 @@
-
 from django.conf import settings
 from django.db import IntegrityError
 from rest_framework.views import APIView
@@ -17,11 +16,12 @@ class RegisterUser(APIView):
 
         if serializer.is_valid():
             data = serializer.validated_data
+            data.pop('confirm_password', None)
             try:
                 if settings.APP_USER_SETTINGS['use_username']:
                     services.create_user_with_username(**data)
                 else:
-                    data.pop("username", None)  # in case username is there
+                    data.pop('username', None)  # in case username is there
                     services.create_user_with_email(**data)
 
             except IntegrityError:
@@ -29,8 +29,8 @@ class RegisterUser(APIView):
                 # validation and database save, a username gets taken
                 return Response(
                     {
-                        "status": "error",
-                        "message": "An account with that email or username already exists.",
+                        'status': 'error',
+                        'message': 'An account with that email or username already exists.',
                     },
                     status=status.HTTP_400_BAD_REQUEST,
                 )
@@ -53,12 +53,12 @@ class RegisterUser(APIView):
             )
 
 
-"""
+'''
 {
-"email": "test@admin.com",
-"username": "myname",
-"first_name": "bo",
-"last_name": "morin",
-"password": "1asdfpass"
+'email': 'test@admin.com',
+'username': 'myname',
+'first_name': 'bo',
+'last_name': 'morin',
+'password': '1asdfpass'
 }
-"""
+'''

@@ -56,7 +56,7 @@ ROOT_URLCONF = 'config.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': ['templates', ],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -116,7 +116,13 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
+
+STATICFILES_DIRS = [
+    BASE_DIR / "static"
+]
+
+STATIC_ROOT = BASE_DIR / "staticfiles"
 
 
 # Email
@@ -131,9 +137,9 @@ MAILERS = {
 APP_USER_SETTINGS = {
     # set to true to allow users to sign up with and use a username
     # if false, email address will serve as their primary identifier
-    'use_username': False,
+    'use_username': True,
     # if false, password strength validation will be bypassed
-    'strict_password_enforcement': False,
+    'strict_password_enforcement': True,
     # password min length
     'password_min_length': 8,
 }

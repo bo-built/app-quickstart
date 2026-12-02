@@ -13,10 +13,18 @@ class UserProfileSerializer(serializers.Serializer):
         min_length=settings.APP_USER_SETTINGS['password_min_length'],
         write_only=True
     )
+    confirm_password = serializers.CharField(
+        min_length=settings.APP_USER_SETTINGS['password_min_length'],
+        write_only=True
+    )
 
     def validate(self, attrs):
         if not settings.APP_USER_SETTINGS['use_username'] and not attrs.get("username"):
             raise serializers.ValidationError({"username": "This field is required."})
+        if attrs.get("password") != attrs.get("confirm_password"):
+            raise serializers.ValidationError({
+                "confirm_password": "Password fields didn't match."
+            })
         return attrs
 
     def validate_email(self, value):
@@ -33,7 +41,7 @@ class UserProfileSerializer(serializers.Serializer):
         errors = services.validate_password_strength(value)
         if errors:
             raise serializers.ValidationError(
-                "Password does not meet minimum requirements: {}".format(
+                "Password must contain: {}".format(
                     ', '.join(errors)
                 )
             )

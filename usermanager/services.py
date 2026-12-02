@@ -19,20 +19,20 @@ def validate_password_strength(password) -> list[str]:
 
     # these requirements are always enforced:
     if len(password) < min_length:
-        errors.append('Password must be at least {} characters'.format(min_length))
+        errors.append('at least {} characters'.format(min_length))
     if any(c.isspace() for c in password):
-        errors.append('Password cannot have spaces')
+        errors.append('no spaces')
 
     # these requirements are conditional on settings
     if settings.APP_USER_SETTINGS['strict_password_enforcement']:
         if not any(c.isupper() for c in password):
-            errors.append('Password must contain at least one uppercase letter')
+            errors.append('at least one uppercase letter')
         if not any(c.islower() for c in password):
-            errors.append('Password must contain at least one lowercase letter')
+            errors.append('at least one lowercase letter')
         if not any(c.isdigit() for c in password):
-            errors.append('Password must contain at least one number')
+            errors.append('at least one number')
         if not any(not c.isalnum() and not c.isspace() for c in password):
-            errors.append('Password must contain at least one special character')
+            errors.append('at least one special character')
     return errors
 
 

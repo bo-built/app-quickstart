@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title_tag %}Create Account{% endblock %}
+{% block extra_header %}
+<script src="{% static 'js/utils.js' %}"></script>
+<script src="{% static 'js/usermanager/register.js' %}"></script>
+{% endblock %}
+{% block page_content %}
+<div x-data="pageApp" x-init="initPage()">
+    <div class="card border-info mb-3">
+        <div class="card-header card-header-blue">
+            Create Account
+        </div>
+        <div class="card-body" x-show="!success">
+            <div class="alert alert-danger" role="alert" x-show="hasErrors">
+                Please correct the following errors:
+                <ul class="mb-0">
+                    <template x-for="error in errors" :key="error">
+                        <li x-text="error"></li>
+                    </template>
+                </ul>
+            </div>
+            <form class="form" @submit.prevent="handleRegisterSubmit('{% url 'userapi:register' %}')">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit" class="btn btn-primary">Create Account</button>
+            </form>
+        </div>
+        <div class="card-body" x-show="success">
+            <div class="alert alert-success">
+                You did it! <a href="{% url 'user:login' %}">
+                    <button class="btn btn-success btn-lg">Proceed to log In</button>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

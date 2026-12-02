@@ -1,0 +1,50 @@
+.body {
+  padding-top: 50px;
+  font-size: xx-large;
+}
+
+nav {
+  font-size: x-large;
+}
+nav .navbar-brand {
+  font-size: xx-large;
+}
+nav .nav-link {
+  color: #000000;
+}
+
+.bg-light {
+  --bs-bg-opacity: 1;
+  background-color: rgb(247, 183, 62) !important;
+}
+
+.field-error {
+  border-color: red;
+}
+
+.hidden {
+  display: none;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.font-light {
+  font-weight: 200;
+}
+
+.right-margin {
+  margin-right: 20px;
+}
+
+.card-header-blue {
+  background-color: rgba(var(--bs-info-rgb), var(--bs-border-opacity)) !important;
+  color: #fff;
+}
+
+.alert {
+  font-size: large;
+}
+
+/*# sourceMappingURL=site-style.css.map */
