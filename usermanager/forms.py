@@ -2,7 +2,13 @@ from django.conf import settings
 from django import forms
 
 
-class LoginForm(forms.Form):
+class CustomTableForm(forms.Form):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.template_name_table = 'forms/form_table.html'
+
+
+class LoginForm(CustomTableForm):
     email = forms.EmailField(
         widget=forms.TextInput(attrs={
             'class': 'form-control',
@@ -21,8 +27,7 @@ class LoginForm(forms.Form):
     )
 
 
-class RegistrationEmailForm(forms.Form):
-    template_name_table = 'templates/forms/form_table.html'
+class RegistrationEmailForm(CustomTableForm):
     first_name = forms.CharField(
         widget=forms.TextInput(attrs={
             'class': 'form-control',
@@ -54,8 +59,7 @@ class RegistrationEmailForm(forms.Form):
     )
 
 
-class RegistrationUsernameForm(forms.Form):
-    template_name_table = 'forms/form_table.html'
+class RegistrationUsernameForm(CustomTableForm):
     first_name = forms.CharField(
         widget=forms.TextInput(attrs={
             'class': 'form-control',
@@ -97,7 +101,7 @@ class RegistrationUsernameForm(forms.Form):
     )
 
 
-class ConfirmPasswordForm(forms.Form):
+class ConfirmPasswordForm(CustomTableForm):
     password = forms.CharField(
         widget=forms.PasswordInput(attrs={
             'class': 'form-control',
@@ -123,7 +127,7 @@ class ConfirmPasswordForm(forms.Form):
     )
 
 
-class ChangePasswordForm(forms.Form):
+class ChangePasswordForm(CustomTableForm):
     new_password = forms.CharField(
         widget=forms.PasswordInput(attrs={
             'class': 'form-control',

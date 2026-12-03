@@ -46,6 +46,11 @@ class NewPasswordSerializer(serializers.Serializer):
             raise serializers.ValidationError({
                 "current_password": "Current password is incorrect."
             })
+
+        if self.context['user'].check_password(attrs.get("new_password")):
+            raise serializers.ValidationError({
+                "new_password": "The new password must be different from the current password."
+            })
         return attrs
 
     def validate_new_password(self, value):

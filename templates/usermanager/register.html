@@ -12,7 +12,7 @@
             Create Account
         </div>
         <div class="card-body" x-show="!success">
-            <div class="alert alert-danger" role="alert" x-show="hasErrors">
+            <div class="alert alert-danger" role="alert" x-show="errors.length > 0">
                 Please correct the following errors:
                 <ul class="mb-0">
                     <template x-for="error in errors" :key="error">
@@ -22,15 +22,19 @@
             </div>
             <form class="form" @submit.prevent="handleRegisterSubmit('{% url 'userapi:register' %}')">
                 {% csrf_token %}
-                {{ form.as_p }}
-                <button type="submit" class="btn btn-primary">Create Account</button>
+                <table class="table">
+                    {{ form.as_table }}
+                    {{ password_form.as_table }}
+                </table>
+                <button type="submit" class="btn btn-outline-primary float-end">Create Account</button>
             </form>
         </div>
         <div class="card-body" x-show="success">
-            <div class="alert alert-success">
-                You did it! <a href="{% url 'user:login' %}">
-                    <button class="btn btn-success btn-lg">Proceed to log In</button>
-                </a>
+            <div class="alert alert-info">
+                <p><strong>You did it!</strong></p>
+                <p><a href="{% url 'user:login' %}">
+                        <button class="btn btn-outline-success btn-lg">Proceed to log In</button>
+                    </a></p>
             </div>
         </div>
     </div>

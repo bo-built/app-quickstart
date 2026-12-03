@@ -15,6 +15,11 @@ urlpatterns = [
         name='update',
     ),
     path(
+        'api/user/update/password/',
+        api.UpdateUserPassword.as_view(),
+        name='update_password',
+    ),
+    path(
         'api/user/register/',
         api.RegisterUser.as_view(),
         name='register',
