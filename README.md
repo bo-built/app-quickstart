@@ -44,22 +44,29 @@ APP_USER_SETTINGS = {
 
 ## Quick Start
 
+### Clone the Repository
+
+You can clone directly from GitHub with the "use this template" feature, or you can use the commandline:
+
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/bo-built/app-quickstart/ my-new-project
+   git clone https://github.com my-new-project
    cd my-new-project
    ```
 
-2. **Start a new git history**
+2. **Point to your new repository**
+   Create an empty repository on GitHub, then update the `origin` remote URL and push your code:
    ```bash
-   rm -rf .git
-   git init
+   git remote set-url origin <your-new-repo-url>
+   git push -u origin main
    ```
+   *(Optional: If you want to erase the starter pack's commit history first, run `rm -rf .git && git init && git add . && git commit -m "Initial commit"` before adding your new remote with `git remote add origin <your-new-repo-url>`.)*
+### Install
 
-3. **Create and activate a virtual environment**
+1. **Create and activate a virtual environment**
    Use the environment manager of your choosing. The repo is set up to use pipenv.
 
-4. **Run migrations and start the server**
+2. **Run migrations and start the server**
    ```bash
    python manage.py migrate
    python manage.py runserver
