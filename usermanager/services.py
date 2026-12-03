@@ -5,12 +5,18 @@ from django.conf import settings
 from usermanager.models import AppUser
 
 
-def email_is_unique(email) -> bool:
-    return not AppUser.objects.filter(indexed_email=email.strip().lower()).exists()
+def email_is_unique(email, exclude_user=None) -> bool:
+    queryset = AppUser.objects.filter(indexed_email=email.strip().lower())
+    if exclude_user:
+        queryset = queryset.exclude(user=exclude_user)
+    return not queryset.exists()
 
 
-def username_is_unique(username) -> bool:
-    return not AppUser.objects.filter(indexed_username=username.strip().lower()).exists()
+def username_is_unique(username, exclude_user=None) -> bool:
+    queryset = AppUser.objects.filter(indexed_username=username.strip().lower())
+    if exclude_user:
+        queryset = queryset.exclude(user=exclude_user)
+    return not queryset.exists()
 
 
 def validate_password_strength(password) -> list[str]:
@@ -88,3 +94,9 @@ def find_user_by_email(email) -> User:
     ).select_related('user').first()
 
     return appuser.user if appuser else None
+
+
+def update_user(user, **kwargs):
+    for attr, value in kwargs.items():
+        setattr(user, attr, value)
+    user.save()

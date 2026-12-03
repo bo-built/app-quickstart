@@ -2,7 +2,7 @@ document.addEventListener('alpine:init', () => {
     Alpine.data('pageApp', () => ({
         hasErrors: false,
         errors: ['error 1', 'error 2'],
-        registerData: {},
+        profileData: {},
         success: false,
 
         async handleRegisterSubmit(post_url) {
@@ -15,7 +15,7 @@ document.addEventListener('alpine:init', () => {
                     'Content-Type': 'application/json',
                     'X-CSRFToken': csrftoken
                 },
-                body: JSON.stringify(this.registerData)
+                body: JSON.stringify(this.profileData)
             });
             const data = await response.json();
 

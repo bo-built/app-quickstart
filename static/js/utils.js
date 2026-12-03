@@ -16,9 +16,9 @@ function getCookie(name) {
 
 function validNumber(val) {
     return val !== null &&
-    String(val).trim() !== "" &&
-    Number.isFinite(Number(val)) &&
-    Number(val) > 0
+        String(val).trim() !== "" &&
+        Number.isFinite(Number(val)) &&
+        Number(val) > 0
 }
 
 function getNextParam() {
@@ -29,7 +29,7 @@ function getNextParam() {
 
     const isSafeNext = nextUrl && nextUrl.startsWith('/') && !nextUrl.startsWith('//');
 
-    if(isSafeNext) {
+    if (isSafeNext) {
         return nextUrl;
     }
     return false;
@@ -40,6 +40,10 @@ function showLoadedData() {
         Relies on an element with ID "loading-placeholder"
         and one with ID ""
     */
-   document.getElementById('loading-placeholder').classList.add('hidden');
-   document.getElementById('loaded-data').classList.remove('hidden');
+    document.getElementById('loading-placeholder').classList.add('hidden');
+    document.getElementById('loaded-data').classList.remove('hidden');
+}
+
+function clone(obj) {
+    return JSON.parse(JSON.stringify(obj));
 }

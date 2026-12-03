@@ -38,7 +38,7 @@ class Login(View):
         form = forms.LoginForm()
         context = {
             'form': form,
-            'breadcrums': [
+            'breadcrumbs': [
                 {'name': 'Home', 'url': '/'},
                 {'name': 'Login', 'url': reverse('user:login')},
             ]
@@ -62,7 +62,7 @@ class Login(View):
         context = {
             'form': form,
             'error': error,
-            'breadcrums': [
+            'breadcrumbs': [
                 {'name': 'Home', 'url': '/'},
                 {'name': 'Login', 'url': reverse('user:login')},
             ]
@@ -77,11 +77,33 @@ class UserRegistration(View):
             form = forms.RegistrationUsernameForm()
         else:
             form = forms.RegistrationEmailForm()
+        password_form = forms.ConfirmPasswordForm()
         context = {
             'form': form,
-            'breadcrums': [
+            'password_form': password_form,
+            'breadcrumbs': [
                 {'name': 'Home', 'url': '/'},
                 {'name': 'Create Account', 'url': reverse('user:register')},
+            ]
+        }
+        return HttpResponse(template.render(context, request))
+
+
+class UserProfile(ProtectedView):
+    def get(self, request):
+        template = loader.get_template('usermanager/profile.html')
+        if settings.APP_USER_SETTINGS['use_username']:
+            form = forms.RegistrationUsernameForm()
+        else:
+            form = forms.RegistrationEmailForm()
+        change_password_form = forms.ChangePasswordForm()
+        context = {
+            'user': request.user,
+            'form': form,
+            'change_password_form': change_password_form,
+            'breadcrumbs': [
+                {'name': 'Home', 'url': '/'},
+                {'name': 'Profile', 'url': reverse('user:profile')},
             ]
         }
         return HttpResponse(template.render(context, request))

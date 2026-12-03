@@ -1,23 +1,5 @@
 .body {
     padding-top: 50px;
-    font-size: xx-large;
-}
-
-nav {
-    font-size: x-large;
-
-    .navbar-brand {
-        font-size: xx-large;
-    }
-
-    .nav-link {
-        color: #000000;
-    }
-}
-
-.navbar-orange {
-    --bs-bg-opacity: 1;
-    background-color: rgb(247 183 62) !important;
 }
 
 .field {
@@ -44,15 +26,4 @@ nav {
 
 .right-margin {
     margin-right: 20px;
-}
-
-.card {
-    &-header-blue {
-        background-color: rgb(149 218 228) !important;
-        color: #000;
-    }
-}
-
-.alert {
-    font-size: large;
 }

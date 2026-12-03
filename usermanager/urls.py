@@ -11,6 +11,11 @@ urlpatterns = [
         name='home',
     ),
     path(
+        'profile/',
+        views.UserProfile.as_view(),
+        name='profile',
+    ),
+    path(
         'logout/',
         views.Logout.as_view(),
         name='logout',

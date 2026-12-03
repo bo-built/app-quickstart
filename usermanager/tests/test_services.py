@@ -66,6 +66,14 @@ class TestUserManagerValidatorServices(UserServicesTestBase):
             )
         self.assertFalse(known_duplicate_result_upper)
 
+    def test_email_is_unique_excludes_specified_user(self):
+        exclude_user = self.existing_user_instances[0]
+        excluded_user_result = services.email_is_unique(
+            self.existing_user_data[0]['email'],
+            exclude_user=exclude_user
+        )
+        self.assertTrue(excluded_user_result)
+
     def test_username_is_unique(self):
         known_duplicate_result = services.username_is_unique(self.existing_user_data[1]['username'])
         self.assertFalse(known_duplicate_result)
@@ -83,6 +91,14 @@ class TestUserManagerValidatorServices(UserServicesTestBase):
             self.existing_user_data[1]['username'].upper()
             )
         self.assertFalse(known_duplicate_result_upper)
+
+    def test_username_is_unique_excludes_specified_user(self):
+        exclude_user = self.existing_user_instances[0]
+        excluded_user_result = services.username_is_unique(
+            self.existing_user_data[0]['username'],
+            exclude_user=exclude_user
+        )
+        self.assertTrue(excluded_user_result)
 
     def test_find_user_by_username(self):
         known_user = services.find_user_by_username(self.existing_user_instances[0].username)

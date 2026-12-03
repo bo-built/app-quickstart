@@ -5,7 +5,17 @@ app_name = 'userapi'
 
 urlpatterns = [
     path(
-        'user/api/register/',
+        'api/user/',
+        api.GetUser.as_view(),
+        name='get',
+    ),
+    path(
+        'api/user/update/',
+        api.UpdateUser.as_view(),
+        name='update',
+    ),
+    path(
+        'api/user/register/',
         api.RegisterUser.as_view(),
         name='register',
     ),
