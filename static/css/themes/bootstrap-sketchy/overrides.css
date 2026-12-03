@@ -31,4 +31,11 @@ nav .nav-link {
   font-size: large;
 }
 
+pre {
+  display: inline;
+  background-color: aquamarine;
+  padding: 3px 7px 5px 7px;
+  border-radius: 6px;
+}
+
 /*# sourceMappingURL=overrides.css.map */

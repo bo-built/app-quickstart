@@ -22,7 +22,10 @@ class ProtectedView(LoginRequiredMixin, TemplateView):
 class Home(View):
     def get(self, request):
         template = loader.get_template('home.html')
-        return HttpResponse(template.render({}, request))
+        context = {
+            'login_form': forms.LoginForm(),
+        }
+        return HttpResponse(template.render(context, request))
 
 
 class Logout(View):
