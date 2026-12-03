@@ -139,7 +139,7 @@ MAILERS = {
 }
 
 
-BOOTSTRAP_THEME = 'sketchy'
+BOOTSTRAP_THEME = 'brite'
 
 APP_USER_SETTINGS = {
     # set to true to allow users to sign up with and use a username
